@@ -641,10 +641,13 @@
       var x = 676, w = 490;
       txt('地下水道、', x, 92, 40, P.ink, 'left', { disp: true });
       txt('封鎖できません！', x, 150, fit('封鎖できません！', 58, w, { disp: true }), P.orange, 'left', { disp: true });
-      txt(R.res.sec.toFixed(1), x, 300, 132, P.ink, 'left', { disp: true });
-      g.font = '700 132px ' + DISP; var nw = g.measureText(R.res.sec.toFixed(1)).width;
+      var sl = R.res.held ? 'もちこたえた' : '止めた', ns = 132;
+      g.font = '700 26px ' + BODY; var slw = g.measureText(sl).width;
+      g.font = '700 ' + ns + 'px ' + DISP; var nw = g.measureText(R.res.sec.toFixed(1)).width;
+      var room = w - 10 - 52 - slw; if (nw > room) { ns = Math.floor(ns * room / nw); g.font = '700 ' + ns + 'px ' + DISP; nw = g.measureText(R.res.sec.toFixed(1)).width; }
+      txt(R.res.sec.toFixed(1), x, 300, ns, P.ink, 'left', { disp: true });
       txt('秒', x + nw + 10, 320, 40, P.ink, 'left', { w: '900' });
-      txt(R.res.held ? 'もちこたえた' : '止めた', x + nw + 62, 324, 26, P.usui, 'left', { w: '700' });
+      txt(sl, x + nw + 62, 324, 26, P.usui, 'left', { w: '700' });
       if (R.res.held) { g.fillStyle = P.orange; rr(x, 196, 170, 44, 22); g.fill(); txt('封鎖成功！', x + 85, 218, 24, '#fff', 'center', { w: '900' }); }
       txt('「' + R.title.name + '」', x - 14, 420, fit('「' + R.title.name + '」', 50, w + 20, { w: '900' }), P.red, 'left', { w: '900' });
       txt('クマ ' + R.bear.name + '・ベニヤ板 ' + R.boards.length + ' 枚・ムラのなさ ' + evenPct() + '%', x, 482, fit('クマ ' + R.bear.name + '・ベニヤ板 ' + R.boards.length + ' 枚・ムラのなさ ' + evenPct() + '%', 26, w, { w: '700' }), P.ink, 'left', { w: '700' });
