@@ -642,16 +642,15 @@
       txt('地下水道、', x, 92, 40, P.ink, 'left', { disp: true });
       txt('封鎖できません！', x, 150, fit('封鎖できません！', 58, w, { disp: true }), P.orange, 'left', { disp: true });
       var sl = R.res.held ? 'もちこたえた' : '止めた', ns = 132;
-      g.font = '700 26px ' + BODY; var slw = g.measureText(sl).width;
       g.font = '700 ' + ns + 'px ' + DISP; var nw = g.measureText(R.res.sec.toFixed(1)).width;
-      var room = w - 10 - 52 - slw; if (nw > room) { ns = Math.floor(ns * room / nw); g.font = '700 ' + ns + 'px ' + DISP; nw = g.measureText(R.res.sec.toFixed(1)).width; }
-      txt(R.res.sec.toFixed(1), x, 300, ns, P.ink, 'left', { disp: true });
-      txt('秒', x + nw + 10, 320, 40, P.ink, 'left', { w: '900' });
-      txt(sl, x + nw + 62, 324, 26, P.usui, 'left', { w: '700' });
+      var room = w - 60; if (nw > room) { ns = Math.floor(ns * room / nw); g.font = '700 ' + ns + 'px ' + DISP; nw = g.measureText(R.res.sec.toFixed(1)).width; }
+      txt(R.res.sec.toFixed(1), x, 296, ns, P.ink, 'left', { disp: true });
+      txt('秒', x + nw + 10, 316, 40, P.ink, 'left', { w: '900' });
+      txt(sl, x + nw + 50, 360, 26, P.usui, 'right', { w: '900' });
       if (R.res.held) { g.fillStyle = P.orange; rr(x, 196, 170, 44, 22); g.fill(); txt('封鎖成功！', x + 85, 218, 24, '#fff', 'center', { w: '900' }); }
-      txt('「' + R.title.name + '」', x - 14, 420, fit('「' + R.title.name + '」', 50, w + 20, { w: '900' }), P.red, 'left', { w: '900' });
-      txt('クマ ' + R.bear.name + '・ベニヤ板 ' + R.boards.length + ' 枚・ムラのなさ ' + evenPct() + '%', x, 482, fit('クマ ' + R.bear.name + '・ベニヤ板 ' + R.boards.length + ' 枚・ムラのなさ ' + evenPct() + '%', 26, w, { w: '700' }), P.ink, 'left', { w: '700' });
-      txt(R.res.held ? 'クマは中で疲れて、眠ってしまいました。' : 'クマは、しずかに山へ帰っていきました。', x, 540, 22, P.usui, 'left', { w: '700' });
+      txt('「' + R.title.name + '」', x - 14, 430, fit('「' + R.title.name + '」', 50, w + 20, { w: '900' }), P.red, 'left', { w: '900' });
+      txt('クマ ' + R.bear.name + '・ベニヤ板 ' + R.boards.length + ' 枚・ムラのなさ ' + evenPct() + '%', x, 498, fit('クマ ' + R.bear.name + '・ベニヤ板 ' + R.boards.length + ' 枚・ムラのなさ ' + evenPct() + '%', 26, w, { w: '700' }), P.ink, 'left', { w: '700' });
+      txt(R.res.held ? 'クマは中で疲れて、眠ってしまいました。' : 'クマは、しずかに山へ帰っていきました。', x, 552, 22, P.usui, 'left', { w: '700' });
       txt('#地下水道封鎖できません', x + w, 630, 24, P.usui, 'right', { w: '700' });
       txt('※ 実在の出来事・場所・人とは関係のない、つくりもののお話です', 32, 655, 19, P.red, 'left', { w: '900' });
     } finally { g = keep; }
